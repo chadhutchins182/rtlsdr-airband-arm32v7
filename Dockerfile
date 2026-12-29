@@ -1,4 +1,4 @@
-FROM arm32v7/ubuntu:18.04
+FROM arm32v7/ubuntu:26.04
 LABEL version="1.0" maintainer="Chad Hutchins <chadhutchins182@users.noreply.github.com>"
 COPY ${QEMU_BIN} /usr/bin/
 
