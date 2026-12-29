@@ -1,14 +1,12 @@
-FROM arm32v7/ubuntu:26.04
+FROM --platform=linux/arm/v7 arm32v7/ubuntu:26.04
 LABEL version="1.0" maintainer="Chad Hutchins <chadhutchins182@users.noreply.github.com>"
-COPY ${QEMU_BIN} /usr/bin/
-
-#UBUNTU VERSION
 
 ARG VERSION
 ARG PLATFORM
 
-RUN apt-get -q update && apt-get -q -y install \
-    wget\
+RUN apt-get -q update && apt-get -q -y install --no-install-recommends \
+    ca-certificates \
+    wget \
     g++ \
     libmp3lame-dev \
     libshout-dev \
@@ -16,7 +14,8 @@ RUN apt-get -q update && apt-get -q -y install \
     libconfig++-dev \
     fftw3-dev \
     make \
-    librtlsdr-dev 
+    librtlsdr-dev && \
+    rm -rf /var/lib/apt/lists/*
 
 RUN mkdir /build && \
     wget https://github.com/szpajder/RTLSDR-Airband/archive/$VERSION.tar.gz -O - \
@@ -24,9 +23,7 @@ RUN mkdir /build && \
     cd /build/RTLSDR-Airband-* && \
     make PLATFORM=$PLATFORM && \
     make install && \
-    rm -rf \
-    /build \
-    /usr/bin/qemu-arm-static 
+    rm -rf /build
 
-ENV LD_LIBRARY_PATH /opt/vc/lib
+ENV LD_LIBRARY_PATH="/opt/vc/lib"
 CMD ["rtl_airband", "-Fec", "/rtl_airband.conf"]
