@@ -20,7 +20,7 @@
 
 ## About <a name = "about"></a>
 
-This is a Raspberry Pi 4 (arm32v7) Docker container for [szpajder/RTLSDR-Airband](https://github.com/szpajder/RTLSDR-Airband) software.
+This is a Raspberry Pi 4 (arm32v7) Docker container for [rtl-airband/RTLSDR-Airband](https://github.com/rtl-airband/RTLSDR-Airband) software.
 
 ## Getting Started and Usage <a name = "getting_started"></a>
 
